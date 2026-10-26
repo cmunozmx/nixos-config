@@ -1,0 +1,83 @@
+[user]
+	email = carlos@raredays.com
+	name = CarlosMunoz
+[alias]
+	# short-format working tree status
+	st = status -s
+	# one-line colored log with per-file add/remove stats
+	ll = log --oneline --pretty=format:"%C(yellow)%h%Cred%d\\ %Creset%s%Cblue\\ [%cn]" --decorate --numstat
+	# show the most recent commit with file change stats
+	last = log -1 HEAD --stat
+	# ASCII commit graph, one line per commit
+	graph = log --oneline --graph --decorate
+	# commit with an inline message
+	cm = commit -m
+	# list remotes with their URLs
+	rv = remote -v
+	# show unstaged changes
+	d = diff
+	# diff using vimdiff, skipping the tool confirmation prompt
+	dv = difftool -t vimdiff -y
+	# list all global git config settings
+	gl = config --global -l
+	# search (grep) a literal string across every commit in history
+	se = !git rev-list --all | xargs git grep -F
+	# colored one-line log without stats
+	ls = log --pretty=format:"%C(yellow)%h%Cred%d\\ %Creset%s%Cblue\\ [%cn]" --decorate
+	# colored one-line log with short commit dates
+	lds = log --pretty=format:"%C(yellow)%h\\ %ad%Cred%d\\ %Creset%s%Cblue\\ [%cn]" --decorate --date=short
+	# list only files with unresolved merge conflicts
+	conflicts = diff --name-only --diff-filter=U
+	# list local branches that have no upstream tracking branch
+	local-branches = !git branch -vv | cut -c 3- | awk '$3 !~/\\[/ { print $1 }'
+	# show the 10 most recently committed-to branches
+	recent-branches = !git branch --sort=-committerdate | head
+	# unique list of commit authors, excluding noreply addresses
+	authors = !git log --format='%aN <%aE>' | grep -v 'users.noreply.github.com' | sort -u --ignore-case
+	# stage file(s)
+	a = add
+	# interactively stage changes hunk by hunk
+	ap = add -p
+	# stage all changes in the current directory
+	aa = add .
+	# stage everything and commit with a message
+	ac = !git add -A && git commit -m
+	# commit, showing the diff in the editor
+	c = commit --verbose
+	# stage tracked changes and commit, showing the diff in the editor
+	ca = commit -a --verbose
+	# stage tracked changes and commit with an inline message
+	cam = commit -a -m
+	# amend the previous commit, showing the diff in the editor
+	m = commit --amend --verbose
+	# switch branches or restore files
+	co = checkout
+	# create and switch to a new branch
+	cob = checkout -b
+	# list branches sorted by last modified
+	b = "!git for-each-ref --sort='-authordate' --format='%(authordate)%09%(objectname:short)%09%(refname)' refs/heads | sed -e 's-refs/heads/--'"
+	# list all configured git aliases
+	la = "!git config -l | grep alias | cut -c 7-"
+	# stage everything and create a generic checkpoint commit
+	save = !git add -A && git commit -m 'chore: commit save point'
+	# undo the last commit, keeping its changes unstaged
+	undo = reset HEAD~1 --mixed
+	# discard all uncommitted changes and reset to HEAD (or given ref)
+	res = !git reset --hard
+	# push the current branch to origin
+	done = !git push origin HEAD
+
+[core]
+    editor = vim
+[help]
+    autocorrect = 20
+[init]
+	defaultBranch = main
+[credential "https://github.com"]
+	helper =
+	helper = !gh auth git-credential
+[credential "https://gist.github.com"]
+	helper =
+	helper = !gh auth git-credential
+[push]
+	autoSetupRemote = true

@@ -1,2 +1,29 @@
 result
 result-*
+# deny by default, allowlist what is safe to publish
+*
+!*/
+!.gitignore
+!.gitleaks.toml
+!.pre-commit-config.yaml
+!README.md
+!flake.nix
+!flake.lock
+!*.nix
+!**/scripts/*
+!**/inventory/*.txt
+!**/flatpak/overrides/*
+!**/stow/**
+
+# even inside allowlisted dirs
+**/*history*
+**/*.log
+**/*.sock
+**/*.kdbx
+**/id_*
+**/*.pem
+**/*.key
+**/.env*
+**/hosts.yml
+**/auth.json
+**/*secret*
