@@ -1,7 +1,11 @@
 # Home Manager packages for minicat, migrated from hosts/minicat/inventory/brew.txt.
 # Attribute names are unverified until `nix search nixpkgs <name>` has been run.
-{ pkgs, ... }:
+{ pkgs, lib, ... }:
 
+let
+  # Names that move around in nixpkgs; skipped silently if missing.
+  avail = names: map (n: pkgs.${n}) (lib.filter (n: pkgs ? ${n}) names);
+in
 {
   home.packages = with pkgs; [
     # AI / LLM tooling
@@ -86,6 +90,21 @@
     wimlib
     yq-go
     yubikey-agent
+
+    # Added from the NixOS migration inventory (brew + pipx)
+    aria2
+    ansible
+    chafa
+    delta
+    dysk
+    foot
+    mpc
+    python3Packages.impacket
+    qmk
+    stow
+    uv
+  ] ++ avail [
+    "goose-cli" "gemini-cli" "opencode" "llm" "ramalama" "claude-code"
   ];
 }
 
